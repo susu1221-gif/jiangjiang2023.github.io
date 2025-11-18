@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>江江生日祝福站🎂</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            /* 嫩粉色生日背景 */
+            background: url('https://img.zcool.cn/community/018fdb57b008430000012e7e62929d.jpg@1280w_1l_2o_100sh.jpg') no-repeat center;
+            background-size: cover;
+            position: relative;
+            font-family: "微软雅黑", "Arial Rounded MT Bold", sans-serif;
+        }
+
+        /* 生日装饰元素 */
+        .decor {
+            position: absolute;
+            user-select: none;
+            z-index: 1;
+            animation: float calc(5 + Math.random() * 10)s ease-in-out infinite alternate;
+        }
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 0.8; }
+            50% { transform: translate(random(-15,15)px, random(-25,25)px) rotate(random(-8,8)deg) scale(random(0.85,1.15)); opacity: 1; }
+            100% { transform: translate(random(-10,10)px, random(-15,15)px) rotate(random(-4,4)deg) scale(random(0.9,1.1)); opacity: 0.9; }
+        }
+
+        /* 爱心弹窗 */
+        .heart-popup {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ffb6c1, #ff8fa3);
+            transform: rotate(45deg);
+            z-index: 3;
+            animation: heart-bounce 2.5s ease-in-out forwards;
+            cursor: pointer;
+            box-shadow: 0 3px 12px rgba(255,182,193,0.4);
+        }
+        .heart-popup::before, .heart-popup::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ffb6c1, #ff8fa3);
+            border-radius: 50%;
+        }
+        .heart-popup::before { top: -20px; left: 0; }
+        .heart-popup::after { top: 0; left: -20px; }
+        @keyframes heart-bounce {
+            0% { opacity: 0; transform: rotate(45deg) scale(0.3) translateY(20px); }
+            30% { opacity: 1; transform: rotate(45deg) scale(1.2) translateY(-10px); }
+            50% { transform: rotate(45deg) scale(1) translateY(0); }
+            70% { transform: rotate(45deg) scale(1.1) translateY(-5px); }
+            100% { opacity: 0; transform: rotate(45deg) scale(0.8) translateY(10px); }
+        }
+
+        /* 文字祝福弹窗 */
+        .blessing-popup {
+            position: absolute;
+            padding: 8px 14px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.98);
+            box-shadow: 0 3px 10px rgba(255,182,193,0.3);
+            font-size: 14px;
+            color: #e35d7c;
+            z-index: 2;
+            animation: bless-float 4s ease-in-out forwards;
+            font-weight: 500;
+            transform: rotate(random(-4,4)deg);
+        }
+        .blessing-popup:nth-child(even) {
+            background: rgba(255,245,248,0.98);
+            color: #d6496e;
+        }
+        .blessing-popup::before {
+            content: "🎂 ";
+            margin-right: 3px;
+        }
+
+        /* 图片弹窗（新增） */
+        .image-popup {
+            position: absolute;
+            z-index: 2;
+            animation: bless-float 4s ease-in-out forwards;
+            transform: rotate(random(-6,6)deg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(255,182,193,0.4);
+        }
+        .image-popup img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* 共用浮动动画 */
+        @keyframes bless-float {
+            0% { opacity: 0; transform: translate(0, 20px) rotate(0deg); }
+            20% { opacity: 1; transform: translate(random(-8,8)px, 0) rotate(random(-2,2)deg); }
+            60% { opacity: 1; transform: translate(random(-12,12)px, -10px) rotate(random(1,3)deg); }
+            100% { opacity: 0; transform: translate(random(-8,8)px, -20px) rotate(random(-1,1)deg); }
+        }
+
+        /* 超大祝福暴击 */
+        .big-bless {
+            position: absolute;
+            padding: 18px 28px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #ffccd5, #ff9aa2);
+            color: #fff;
+            font-size: 22px;
+            font-weight: bold;
+            z-index: 5;
+            text-align: center;
+            animation: big-bless-pop 2s ease-in-out forwards;
+            box-shadow: 0 8px 25px rgba(255,204,213,0.7);
+        }
+        .big-bless::before { content: "🎉 "; }
+        .big-bless::after { content: " 🎉"; }
+        @keyframes big-bless-pop {
+            0% { opacity: 0; transform: scale(0.5) translateY(20px); }
+            50% { opacity: 1; transform: scale(1.2) translateY(-10px); }
+            100% { opacity: 0; transform: scale(1) translateY(-30px); }
+        }
+
+        /* 名字输入区域 */
+        .name-input {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            background: rgba(255,255,255,0.95);
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(255,182,193,0.2);
+        }
+        .name-input input {
+            padding: 10px 18px;
+            border: 1px solid #ffccd5;
+            border-radius: 20px;
+            outline: none;
+            font-size: 15px;
+            width: 220px;
+        }
+        .name-input input:focus {
+            border-color: #ff8fa3;
+            box-shadow: 0 0 0 2px rgba(255,143,163,0.2);
+        }
+        .name-input button {
+            padding: 10px 22px;
+            background: linear-gradient(135deg, #ffb6c1, #ff8fa3);
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(255,182,193,0.4);
+        }
+        .name-input button:hover {
+            background: linear-gradient(135deg, #ff9aa2, #ff7a93);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,182,193,0.5);
+        }
+
+        /* 适配手机端 */
+        @media (max-width: 768px) {
+            .name-input {
+                flex-direction: column;
+                padding: 15px;
+                width: 90%;
+                max-width: 300px;
+            }
+            .name-input input {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+            .blessing-popup {
+                font-size: 13px;
+                padding: 7px 12px;
+            }
+            .image-popup {
+                width: 50px !important;
+                height: 50px !important;
+            }
+            .big-bless {
+                font-size: 18px;
+                padding: 12px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 名字输入框：默认江江 -->
+    <div class="name-input">
+        <input type="text" id="blessName" placeholder="输入要祝福的名字（默认：江江）" value="江江">
+        <button onclick="updateBlessName()">发送祝福</button>
+    </div>
+
+    <script>
+        let currentName = "江江";
+        // 祝福文案库
+        const blessTexts = [
+            "{name}生日快乐呀！永远可爱永远开心～",
+            "祝{name}新岁无忧，暴富暴美！",
+            "{name}今天是小公主！蛋糕吃个够～",
+            "愿{name}每一岁都奔走在热爱里🎁",
+            "{name}生日快乐！所有美好都如期而至",
+            "祝{name}平安喜乐，万事顺意，颜值飙升！",
+            "{name}的生日要超甜呀～ 天天都有好心情",
+            "新的一岁，{name}要更爱自己呀！",
+            "{name}生日快乐！好运围绕，快乐加倍",
+            "愿{name}眼里有光，心中有爱，不负韶华",
+            "{name}今天最闪耀！生日快乐我的宝～",
+            "祝{name}生日暴富，烦恼清零，快乐满格",
+            "{name}生辰快乐！被爱包围，幸福满分",
+            "愿{name}新岁无烦恼，日日是好日",
+            "{name}生日快乐！甜度超标，快乐爆棚",
+            "祝{name}越来越美，钱包越来越鼓～",
+            "{name}今天生日，必须甜度拉满！",
+            "新岁新起点，{name}万事皆可期",
+            "{name}生日快乐！健康平安，喜乐常伴",
+            "祝{name}心想事成，美梦成真🎊",
+            "{name}是最棒的！生日也要闪闪发光",
+            "愿{name}永远童心未泯，快乐无限",
+            "{name}生日快乐！被全世界温柔以待",
+            "祝{name}生日好运连连，惊喜不断"
+        ];
+
+        // 生日装饰元素图标
+        const decorIcons = ['🎈', '✨', '🎂', '🎁', '🌟', '🍰', '🎊', '🎉', '🥳', '💖', '💝', '🎀', '💫', '🍬', '🍭', '🌸', '💓', '💗'];
+
+        // 新增：您提供的个性化图片链接（需确保这些链接可访问，若为本地图片需先上传至图床）
+        const imageUrls = [
+            "C:\Users\33249\Desktop\安东work5\祝福\微信图片_20251119002723_7_2.jpg", // 替换为第一张图片的真实URL
+            "C:\Users\33249\Desktop\安东work5\祝福\微信图片_20251119002725_8_2.jpg", // 替换为第二张图片的真实URL
+            "C:\Users\33249\Desktop\安东work5\祝福\微信图片_20251119002726_9_2.jpg", // 替换为第三张图片的真实URL
+            "C:\Users\33249\Desktop\安东work5\祝福\微信图片_20251119002727_10_2.jpg", // 替换为第四张图片的真实URL
+            // 保留部分生日主题图片，保持风格融合
+            "https://img.icons8.com/fluency/96/000000/birthday-cake.png",
+            "https://img.icons8.com/fluency/96/ff8fa3/balloon.png",
+            "https://img.icons8.com/fluency/96/ffb6c1/gift.png",
+            "https://img.icons8.com/fluency/96/ffccd5/heart-cake.png"
+        ];
+
+        // 生成装饰元素
+        function createDecor() {
+            for (let i = 0; i < 2; i++) {
+                const decor = document.createElement('div');
+                decor.className = 'decor';
+                decor.textContent = decorIcons[Math.floor(Math.random() * decorIcons.length)];
+                decor.style.left = `${Math.random() * 100}vw`;
+                decor.style.top = `${Math.random() * 100}vh`;
+                decor.style.fontSize = `${1 + Math.random() * 2}rem`;
+                decor.style.animationDuration = `${5 + Math.random() * 5}s`;
+                decor.style.opacity = Math.random() * 0.7 + 0.3;
+                const colors = ['#ff8fa3', '#ffb6c1', '#e35d7c', '#d6496e', '#ffccd5'];
+                decor.style.color = colors[Math.floor(Math.random() * colors.length)];
+                document.body.appendChild(decor);
+                setTimeout(() => decor.remove(), 10000 + Math.random() * 5000);
+            }
+        }
+
+        // 生成爱心弹窗
+        function createHeartPopup() {
+            const count = Math.floor(Math.random() * 2) + 1;
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-popup';
+                heart.style.left = `${Math.random() * 85 + 5}vw`;
+                heart.style.top = `${Math.random() * 75 + 10}vh`;
+                heart.onclick = () => createBigBless(heart.style.left, heart.style.top);
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 2500);
+            }
+        }
+
+        // 生成超大祝福暴击
+        function createBigBless(left, top) {
+            const bigBless = document.createElement('div');
+            bigBless.className = 'big-bless';
+            bigBless.style.left = `${parseFloat(left) - 4}vw`;
+            bigBless.style.top = `${parseFloat(top) - 8}vh`;
+            const bigBlessTexts = [
+                "{name}生日快乐！暴富暴美！",
+                "祝{name}永远18岁！",
+                "{name}新岁超幸运！",
+                "爱你呀{name}！生日嗨皮～",
+                "{name}生辰快乐！万事胜意！"
+            ];
+            const randomText = bigBlessTexts[Math.floor(Math.random() * bigBlessTexts.length)];
+            bigBless.textContent = randomText.replace("{name}", currentName);
+            document.body.appendChild(bigBless);
+            setTimeout(() => bigBless.remove(), 2000);
+        }
+
+        // 生成文字祝福弹窗
+        function createBlessPopup() {
+            const count = Math.floor(Math.random() * 2) + 2;
+            for (let i = 0; i < count; i++) {
+                const randomText = blessTexts[Math.floor(Math.random() * blessTexts.length)];
+                const blessText = randomText.replace("{name}", currentName);
+                
+                const popup = document.createElement('div');
+                popup.className = 'blessing-popup';
+                popup.textContent = blessText;
+                popup.style.left = `${Math.random() * 85 + 5}vw`;
+                popup.style.top = `${Math.random() * 80 + 10}vh`;
+                document.body.appendChild(popup);
+                setTimeout(() => popup.remove(), 4000);
+            }
+        }
+
+        // 生成图片弹窗（包含您提供的图片和生日主题图片）
+        function createImagePopup() {
+            const count = Math.floor(Math.random() * 2) + 1;
+            for (let i = 0; i < count; i++) {
+                const randomImgUrl = imageUrls[Math.floor(Math.random() * imageUrls.length)];
+                const imgPopup = document.createElement('div');
+                imgPopup.className = 'image-popup';
+                const size = 60 + Math.random() * 40;
+                imgPopup.style.width = `${size}px`;
+                imgPopup.style.height = `${size}px`;
+                imgPopup.style.left = `${Math.random() * 80 + 10}vw`;
+                imgPopup.style.top = `${Math.random() * 75 + 10}vh`;
+                const img = document.createElement('img');
+                img.src = randomImgUrl;
+                img.alt = '专属祝福图片';
+                img.onerror = () => {
+                    img.src = 'https://img.icons8.com/fluency/96/ffb6c1/birthday.png';
+                };
+                imgPopup.appendChild(img);
+                document.body.appendChild(imgPopup);
+                setTimeout(() => imgPopup.remove(), 4000);
+            }
+        }
+
+        // 更新祝福名字
+        function updateBlessName() {
+            const inputName = document.getElementById('blessName').value.trim();
+            if (inputName) {
+                currentName = inputName;
+                const tip = document.createElement('div');
+                tip.className = 'blessing-popup';
+                tip.textContent = `已切换祝福：${currentName}🎂`;
+                tip.style.left = '50%';
+                tip.style.top = '80%';
+                tip.style.transform = 'translateX(-50%)';
+                tip.style.zIndex = 10;
+                document.body.appendChild(tip);
+                setTimeout(() => tip.remove(), 3000);
+            }
+        }
+
+        // 随机间隔生成
+        function randomInterval(func, min, max) {
+            function run() {
+                func();
+                setTimeout(run, Math.random() * (max - min) + min);
+            }
+            run();
+        }
+
+        // 页面加载后启动
+        window.onload = () => {
+            randomInterval(createDecor, 800, 1500);
+            randomInterval(createHeartPopup, 500, 1200);
+            randomInterval(createBlessPopup, 300, 800);
+            randomInterval(createImagePopup, 400, 900);
+        };
+    </script>
+</body>
+</html>
